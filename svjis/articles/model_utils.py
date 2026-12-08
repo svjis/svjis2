@@ -74,13 +74,17 @@ def _slug_strip(value, separator='-'):
     return value
 
 
+def get_asset_extension(basename):
+    _file_name, file_extension = os.path.splitext(basename)
+    return file_extension[1:].lower()
+
+
 def get_asset_type(basename):
     DOCUMENT_EXT = ['doc', 'docx', 'htm', 'html', 'pdf', 'pps', 'ppsx', 'txt', 'xls', 'xlsx', 'zip']
     PICTURE_EXT = ['gif', 'jpeg', 'jpg', 'png', 'webp']
     VIDEO_EXT = ['mpg', 'mpeg', 'mov', 'mp4', 'avi', 'wmv', 'webm']
 
-    _file_name, file_extension = os.path.splitext(basename)
-    file_extension = file_extension[1:].lower()
+    file_extension = get_asset_extension(basename)
     if file_extension in DOCUMENT_EXT:
         return 'DOCUMENT'
     elif file_extension in PICTURE_EXT:
@@ -95,8 +99,7 @@ def get_asset_icon(basename):
     asset_type = get_asset_type(basename)
 
     if asset_type == 'DOCUMENT':
-        _file_name, file_extension = os.path.splitext(basename)
-        file_extension = file_extension[1:].lower()
+        file_extension = get_asset_extension(basename)
         return f'Files_{file_extension.lower()}.gif'
     elif asset_type == 'PICTURE':
         return 'attach_image.gif'

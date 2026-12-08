@@ -2,7 +2,6 @@ from django import template
 from django.utils.safestring import mark_safe
 from django.utils.translation import gettext as gt
 from django.conf import settings
-import os
 import re
 from re import IGNORECASE, compile
 
@@ -39,8 +38,7 @@ def inject_pictures(text, assets):
                 '{' + basename + '}', f'<img class="article-img" src="/media/{file}" alt="{basename}">'
             )
         if a.file_type == 'VIDEO':
-            _file_name, file_extension = os.path.splitext(basename)
-            file_extension = file_extension[1:].lower()
+            file_extension = a.extension
             text = text.replace(
                 '{' + basename + '}',
                 f'<video class="article-video" controls><source src="/media/{file}"  alt="{basename}'

@@ -1,7 +1,7 @@
 import os
 
 from . import managers
-from .model_utils import unique_slugify, get_asset_icon, get_asset_type, get_age_in_minutes
+from .model_utils import unique_slugify, get_asset_extension, get_asset_icon, get_asset_type, get_age_in_minutes
 from datetime import date
 from django.db import models
 from django.conf import settings
@@ -42,6 +42,10 @@ class AbstractAsset(models.Model):
     @property
     def file_type(self):
         return get_asset_type(self.basename)
+
+    @property
+    def extension(self):
+        return get_asset_extension(self.basename)
 
     class Meta:
         abstract = True
