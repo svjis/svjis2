@@ -9,7 +9,12 @@
     <div class="menu-env">
         <div class="menu-user">
             {% if request.user.is_authenticated %}
-            {{ request.user.first_name }}&nbsp;{{ request.user.last_name }} <a id="logout-submit-mobile" href="{% url 'user_logout' %}" title="{% translate 'Logout' %}">[=></a>
+            {{ request.user.first_name }}&nbsp;{{ request.user.last_name }} <a id="logout-submit-mobile" href="{% url 'user_logout' %}" title="{% translate 'Logout' %}">
+                <svg aria-hidden="true" viewBox="0 0 16 16" width="20" height="20" fill="currentColor" style="vertical-align: middle;">
+                    <path d="M6 2.5A1.5 1.5 0 0 1 7.5 1h6A1.5 1.5 0 0 1 15 2.5v11a1.5 1.5 0 0 1-1.5 1.5h-6A1.5 1.5 0 0 1 6 13.5v-2a.5.5 0 0 1 1 0v2a.5.5 0 0 0 .5.5h6a.5.5 0 0 0 .5-.5v-11a.5.5 0 0 0-.5-.5h-6a.5.5 0 0 0-.5.5v2a.5.5 0 0 1-1 0z"/>
+                    <path d="M.146 8.354a.5.5 0 0 1 0-.708l3-3a.5.5 0 1 1 .708.708L1.707 7.5H10.5a.5.5 0 0 1 0 1H1.707l2.147 2.146a.5.5 0 0 1-.708.708z"/>
+                </svg>
+            </a>
             {% else %}
             [<a href="{% url 'login_page' %}">{% translate 'Login' %}</a>]
             {% endif %}
